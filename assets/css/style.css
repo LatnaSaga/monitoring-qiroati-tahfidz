@@ -1,0 +1,3312 @@
+/* =========================================
+   MADANI QUR'AN
+   Global Design System
+========================================= */
+
+/* 1. Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap');
+
+
+/* 2. Design Variables */
+:root {
+    --color-primary: #24752D;
+    --color-primary-hover: #194B23;
+    --color-accent: #EBCB24;
+    --color-secondary: #429B12;
+    --color-surface: #F4F6F2;
+    --color-footer: #194B23;
+
+    --color-background: #FFFFFF;
+    --color-white: #FFFFFF;
+
+    --color-text: #242424;
+    --color-muted: #596358;
+    --color-border: #DDE3DA;
+
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    --container-width: 1320px;
+    --transition: 0.2s ease;
+}
+
+
+/* 3. CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+
+/* 4. Layout Container */
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+}
+
+
+/* 5. Primary Button */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background-color: var(--color-primary);
+    color: var(--color-white);
+
+    padding: 12px 26px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background-color var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+
+/* 6. Secondary Button */
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 26px;
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+
+    color: var(--color-primary);
+    background-color: transparent;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background-color var(--transition),
+                color var(--transition);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   7. SITE HEADER & NAVIGATION
+========================================= */
+
+.site-header {
+    background-color: var(--color-background);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+
+    min-height: 96px;
+}
+
+
+/* Identitas Sekolah */
+.brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: normal;
+    color: var(--color-primary);
+}
+
+.brand-subtitle {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--color-muted);
+}
+
+
+/* Navigasi Utama */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.nav-menu a {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    transition: color var(--transition);
+}
+
+.nav-menu a:hover {
+    color: var(--color-primary);
+}
+
+/* =========================================
+   8. HERO SECTION
+========================================= */
+
+.hero {
+    padding: 40px 0 80px;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+
+/* Konten utama */
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-label {
+    display: block;
+    margin-bottom: 24px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--color-primary);
+}
+
+.hero-content h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: normal;
+
+    margin-bottom: 28px;
+}
+
+.hero-content p {
+    max-width: 460px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--color-muted);
+
+    margin-bottom: 32px;
+}
+
+.hero-content .hero-access {
+    margin-top: 18px;
+    margin-bottom: 0;
+
+    font-size: 12px;
+    color: var(--color-muted);
+}
+
+
+/* Area foto */
+
+.hero-visual {
+    width: 100%;
+    height: 650px;
+
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.hero-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+}
+
+.hero-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Responsive Hero */
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 30px 0 50px;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .hero-content h1 {
+        letter-spacing: normal;
+    }
+
+    .hero-visual {
+        height: 400px;
+    }
+
+    .navbar {
+        gap: 12px;
+        min-height: 80px;
+    }
+
+    .navbar .btn-primary {
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   9. SITE FOOTER
+========================================= */
+
+.site-footer {
+    background-color: var(--color-footer);
+    color: #E0EBDF;
+    padding: 80px 0 24px;
+}
+
+
+/* Layout tiga kolom */
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.3fr 0.8fr 1.1fr;
+    align-items: start;
+    gap: 64px;
+
+    padding-bottom: 64px;
+}
+
+
+/* Kolom 1: Identitas */
+
+.footer-brand .brand-name {
+    color: #FFFFFF;
+    font-size: 30px;
+}
+
+.footer-brand .brand-subtitle {
+    color: #C5D8C4;
+}
+
+.footer-description {
+    font-family: var(--font-heading);
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: normal;
+
+    color: #F5F8F4;
+
+    margin-top: 36px;
+    max-width: 420px;
+}
+
+
+/* Kolom 2: Informasi */
+
+.site-footer h3 {
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.footer-information ul {
+    list-style: none;
+    margin-bottom: 36px;
+}
+
+.footer-information li {
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+
+/* Kolom 3: Portal */
+
+.footer-cta {
+    background-color: var(--color-accent);
+    color: #194B23;
+
+    padding: 32px;
+    border-radius: 4px;
+}
+
+.footer-cta h2 {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: normal;
+
+    margin-bottom: 16px;
+}
+
+.footer-cta p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.footer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+
+    background-color: #194B23;
+    color: #FFFFFF;
+
+    padding: 12px 24px;
+    border-radius: 4px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: background-color var(--transition);
+}
+
+.footer-btn:hover {
+    background-color: #24752D;
+}
+
+
+/* Bantuan */
+
+.footer-help {
+    margin-top: 28px;
+}
+
+.footer-help p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* Copyright */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-top: 1px solid #507A53;
+    padding-top: 24px;
+}
+
+.footer-bottom p {
+    font-size: 12px;
+    color: #C5D8C4;
+}
+
+
+/* Responsive Footer */
+
+@media (max-width: 1024px) {
+    .footer-main {
+        gap: 32px;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-portal {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding-top: 48px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding-bottom: 40px;
+    }
+
+    .footer-portal {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .footer-cta {
+        padding: 24px;
+    }
+}
+
+
+/* ========================================
+   10. LOGIN PAGE
+======================================== */
+
+.login-page {
+    background-color: var(--color-background);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar login */
+
+.login-header {
+    padding: 28px 0;
+}
+
+.login-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.login-brand {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-primary);
+}
+
+.login-brand strong {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: normal;
+    line-height: 1.2;
+}
+
+.login-brand span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--color-muted);
+}
+
+.back-home {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-primary);
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+/* Layout utama */
+
+.login-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 60px 0;
+}
+
+.login-layout {
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 64px;
+}
+
+/* Konten sebelah kiri */
+
+.login-intro h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: normal;
+    margin-bottom: 24px;
+}
+
+.login-intro p {
+    max-width: 440px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--color-muted);
+}
+
+.login-roles {
+    display: inline-block;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+/* Form login */
+
+.login-panel {
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+}
+
+.login-panel h2 {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: normal;
+    margin-bottom: 10px;
+}
+
+.login-panel > p {
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+.login-panel form {
+    margin-top: 30px;
+}
+
+/* Input */
+
+.login-field {
+    margin-bottom: 22px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font-size: 14px;
+    transition: border-color var(--transition);
+}
+
+.login-field input:focus {
+    outline: 2px solid #B9D8B5;
+    border-color: var(--color-primary);
+}
+
+/* Tombol masuk */
+
+.login-submit {
+    width: 100%;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+
+.login-submit:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.login-panel .login-help {
+    margin-top: 24px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--color-muted);
+}
+
+/* Footer login */
+
+.login-footer {
+    padding: 24px 0;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+/* Responsive login */
+
+@media (max-width: 900px) {
+    .login-layout {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        gap: 48px;
+    }
+
+    .login-main {
+        padding: 40px 0 60px;
+    }
+
+    .login-panel {
+        max-width: 100%;
+    }
+
+    .login-intro h1 {
+        letter-spacing: normal;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-brand strong {
+        font-size: 24px;
+    }
+
+    .back-home {
+        font-size: 12px;
+    }
+
+    .login-intro h1 {
+        font-size: 36px;
+    }
+
+    .login-intro p {
+        font-size: 14px;
+    }
+
+    .login-panel h2 {
+        font-size: 26px;
+    }
+}
+
+/* ========================================
+   SHOW / HIDE PASSWORD
+======================================== */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 52px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 4px;
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: var(--color-primary);
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--color-primary);
+    border-radius: 4px;
+}
+
+/* ========================================
+   LOGIN ERROR NOTIFICATION
+======================================== */
+
+.login-error {
+    margin-top: 24px;
+    padding: 12px 16px;
+    background-color: #FDF0EE;
+    border: 1px solid #EBCBC6;
+    border-radius: 4px;
+    color: #AD4036;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* =========================================
+   11. REDESIGN SCHOOL HEADER
+========================================= */
+
+/* Top bar */
+
+.header-topbar {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 42px;
+    gap: 20px;
+}
+
+.topbar-text {
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.topbar-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+
+    padding: 10px 26px;
+
+    background-color: var(--color-accent);
+    color: #242424;
+
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    transition: background-color var(--transition);
+}
+
+.topbar-login:hover {
+    background-color: #D9B918;
+}
+
+
+/* Navigasi utama */
+
+.site-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.site-header .navbar {
+    min-height: 110px;
+    gap: 40px;
+}
+
+
+/* Identitas sekolah */
+
+.school-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.school-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.school-name {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.3;
+}
+
+.school-subtitle {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-muted);
+}
+
+
+/* Menu navigasi */
+
+.site-header .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.site-header .nav-menu a {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.site-header .nav-menu a:hover {
+    color: var(--color-primary);
+}
+
+
+/* Responsive header */
+
+@media (max-width: 768px) {
+
+    .topbar-text {
+        font-size: 11px;
+    }
+
+    .topbar-login {
+        padding: 10px 14px;
+        font-size: 10px;
+    }
+
+    .site-header .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .school-name {
+        font-size: 20px;
+    }
+
+    .site-header .nav-menu {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .site-header .nav-menu a {
+        font-size: 12px;
+    }
+}
+/* =========================================
+   12. PENYESUAIAN PROPORSI WEBSITE
+========================================= */
+
+:root {
+    --container-width: 1440px;
+}
+
+.container {
+    width: 92%;
+    max-width: var(--container-width);
+}
+
+/* Top bar lebih ringkas */
+
+.topbar-inner {
+    min-height: 36px;
+}
+
+.topbar-login {
+    padding: 8px 24px;
+}
+
+/* Navigasi utama */
+
+.site-header .navbar {
+    min-height: 88px;
+    gap: 30px;
+    justify-content: space-between;
+}
+
+.site-header .nav-menu {
+    gap: 32px;
+}
+
+.site-header .nav-menu a {
+    font-size: 15px;
+}
+
+/* Penyesuaian mobile */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .site-header .navbar {
+        min-height: auto;
+        gap: 16px;
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .site-header .nav-menu {
+        gap: 18px;
+    }
+
+    .site-header .nav-menu a {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   13. FULL WIDTH HERO BANNER
+========================================= */
+
+.school-hero {
+    width: 100%;
+    background-color: #194B23;
+    color: #FFFFFF;
+}
+
+.school-hero-inner {
+    display: flex;
+    align-items: center;
+    min-height: 440px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.school-hero-content {
+    max-width: 780px;
+}
+
+.school-hero-accent {
+    width: 60px;
+    height: 5px;
+    background-color: var(--color-accent);
+    margin-bottom: 24px;
+}
+
+.school-hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: normal;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.school-hero p {
+    max-width: 650px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #FFFFFF;
+    margin-bottom: 28px;
+}
+
+.school-hero-button {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: #242424;
+    padding: 14px 26px;
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.school-hero-button:hover {
+    background-color: #D9B918;
+}
+
+
+/* Responsive banner */
+
+@media (max-width: 768px) {
+
+    .school-hero-inner {
+        min-height: 340px;
+        padding-top: 36px;
+        padding-bottom: 36px;
+    }
+
+    .school-hero h1 {
+        font-size: 30px;
+    }
+
+    .school-hero p {
+        font-size: 15px;
+    }
+
+    .school-hero-accent {
+        margin-bottom: 18px;
+    }
+}
+/* =========================================
+   REVISI TAMPILAN HERO BANNER
+========================================= */
+
+.school-hero {
+    background-color: #E8EFE3;
+    color: #194B23;
+}
+
+.school-hero-inner {
+    min-height: 360px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.school-hero h1 {
+    color: #194B23;
+    font-size: clamp(30px, 3vw, 44px);
+}
+
+.school-hero p {
+    color: #454545;
+}
+
+.school-hero-button {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+.school-hero-button:hover {
+    background-color: #194B23;
+}
+
+@media (max-width: 768px) {
+    .school-hero-inner {
+        min-height: 300px;
+    }
+}
+
+/* =========================================
+   14. SISTEM MONITORING SECTION
+========================================= */
+
+.monitoring-section {
+    background-color: #FFFFFF;
+    padding: 48px 0;
+    scroll-margin-top: 24px;
+}
+
+.monitoring-heading {
+    margin-bottom: 30px;
+}
+
+.monitoring-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 700;
+    color: #194B23;
+    margin-bottom: 10px;
+}
+
+.monitoring-heading p {
+    font-size: 15px;
+    color: var(--color-muted);
+    line-height: 1.7;
+}
+
+.monitoring-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.monitoring-item {
+    border-top: 3px solid var(--color-accent);
+    padding-top: 20px;
+    padding-bottom: 16px;
+}
+
+.monitoring-item h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    color: #194B23;
+    margin-bottom: 12px;
+}
+
+.monitoring-item p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--color-muted);
+}
+
+
+/* Responsive */
+
+@media (max-width: 992px) {
+
+    .monitoring-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .monitoring-section {
+        padding: 32px 0;
+    }
+
+    .monitoring-heading h2 {
+        font-size: 24px;
+    }
+
+    .monitoring-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* =========================================
+   15. REDESIGN FOOTER
+========================================= */
+
+.site-footer {
+    background-color: #194B23;
+    color: #FFFFFF;
+    padding: 40px 0 0;
+}
+
+/* Layout utama footer */
+
+.site-footer .footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 48px;
+    padding: 0 0 32px;
+    align-items: start;
+}
+
+/* Identitas sekolah */
+
+.footer-school-name {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    text-decoration: none;
+}
+
+.site-footer .footer-description {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #FFFFFF;
+    margin: 0 0 12px;
+}
+
+.footer-summary {
+    max-width: 380px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #D3E3D4;
+}
+
+/* Judul navigasi dan bantuan */
+
+.footer-navigation h3,
+.footer-support h3 {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-bottom: 16px;
+}
+
+/* Navigasi footer */
+
+.footer-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-navigation li {
+    margin-bottom: 10px;
+}
+
+.footer-navigation a {
+    font-size: 13px;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.footer-navigation a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+/* Bantuan */
+
+.footer-support {
+    scroll-margin-top: 24px;
+}
+
+.footer-support p {
+    max-width: 340px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #D3E3D4;
+}
+
+/* Copyright */
+
+.site-footer .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid #527656;
+    padding: 18px 0;
+    margin: 0;
+}
+
+.site-footer .footer-bottom p {
+    font-size: 12px;
+    color: #D3E3D4;
+    margin: 0;
+}
+
+/* Responsive footer */
+
+@media (max-width: 768px) {
+
+    .site-footer {
+        padding-top: 30px;
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-bottom: 24px;
+    }
+
+    .site-footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
+/* =========================================
+   16. REDESIGN HALAMAN LOGIN
+========================================= */
+
+body.login-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #F4F6F2;
+}
+
+
+/* HEADER LOGIN */
+
+.portal-login-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.portal-login-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 88px;
+    gap: 24px;
+}
+
+.portal-login-nav .back-home {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+
+/* LAYOUT UTAMA */
+
+.portal-login-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+}
+
+.portal-login-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 1060px;
+    border: 1px solid var(--color-border);
+    background-color: #FFFFFF;
+}
+
+
+/* PANEL KIRI */
+
+.portal-login-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #194B23;
+    color: #FFFFFF;
+    padding: 48px;
+}
+
+.portal-login-accent {
+    width: 48px;
+    height: 4px;
+    background-color: var(--color-accent);
+    margin-bottom: 24px;
+}
+
+.portal-login-intro h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: normal;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.portal-login-intro p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #E1EBE2;
+}
+
+.portal-login-roles {
+    border-top: 1px solid #527656;
+    margin-top: 28px;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #FFFFFF;
+}
+
+
+/* PANEL KANAN */
+
+.portal-login-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 48px;
+    background-color: #FFFFFF;
+}
+
+.portal-login-form h2 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #194B23;
+    margin-bottom: 8px;
+}
+
+.portal-login-description {
+    font-size: 14px;
+    color: var(--color-muted);
+    margin-bottom: 26px;
+}
+
+
+/* FORMULIR */
+
+.portal-login-form .login-field {
+    margin-bottom: 20px;
+}
+
+.portal-login-form .login-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 8px;
+}
+
+.portal-login-form .login-field input {
+    width: 100%;
+    height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #CCD5C9;
+    border-radius: 3px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    background-color: #FFFFFF;
+}
+
+.portal-login-form .login-field input:focus {
+    outline: 2px solid #24752D;
+    outline-offset: 1px;
+    border-color: var(--color-primary);
+}
+
+
+/* SHOW / HIDE PASSWORD */
+
+.portal-login-form .password-wrapper {
+    position: relative;
+}
+
+.portal-login-form .password-wrapper input {
+    padding-right: 48px;
+}
+
+.portal-login-form .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+
+/* TOMBOL LOGIN */
+
+.portal-login-form .login-submit {
+    width: 100%;
+    min-height: 46px;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 3px;
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.portal-login-form .login-submit:hover {
+    background-color: #194B23;
+}
+
+.portal-login-form .login-help {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--color-muted);
+    margin-top: 22px;
+}
+
+
+/* PESAN KESALAHAN */
+
+.portal-login-form .login-error {
+    background-color: #FDECEC;
+    border-left: 3px solid #B42318;
+    color: #B42318;
+    font-size: 13px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* FOOTER LOGIN */
+
+.portal-login-footer {
+    background-color: #194B23;
+    color: #D3E3D4;
+    padding: 18px 0;
+    font-size: 12px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .portal-login-intro,
+    .portal-login-form {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .portal-login-layout {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .portal-login-main {
+        padding: 24px 16px;
+    }
+
+    .portal-login-intro {
+        padding: 28px;
+    }
+
+    .portal-login-intro h1 {
+        font-size: 25px;
+    }
+
+    .portal-login-form {
+        padding: 28px;
+    }
+
+    .portal-login-nav {
+        min-height: 80px;
+        gap: 12px;
+    }
+
+    .portal-login-nav .school-name {
+        font-size: 18px;
+    }
+
+    .portal-login-nav .school-subtitle {
+        font-size: 10px;
+    }
+
+    .portal-login-nav .back-home {
+        font-size: 11px;
+        text-align: right;
+    }
+}
+
+/* =========================================
+   17. PENINGKATAN AKSESIBILITAS LOGIN
+========================================= */
+
+/* Mengurangi ruang kosong */
+
+.portal-login-main {
+    padding: 32px 24px;
+}
+
+.portal-login-layout {
+    max-width: 1280px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.portal-login-intro,
+.portal-login-form {
+    padding: 48px;
+}
+
+
+/* HEADER */
+
+.portal-login-header .topbar-text {
+    font-size: 15px;
+}
+
+.portal-login-nav .school-name {
+    font-size: 28px;
+}
+
+.portal-login-nav .school-subtitle {
+    font-size: 15px;
+}
+
+.portal-login-nav .back-home {
+    font-size: 16px;
+}
+
+
+/* PANEL KIRI */
+
+.portal-login-intro h1 {
+    font-size: clamp(30px, 3vw, 42px);
+    line-height: 1.3;
+}
+
+.portal-login-intro p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #FFFFFF;
+}
+
+.portal-login-roles {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* PANEL KANAN */
+
+.portal-login-form h2 {
+    font-size: 32px;
+}
+
+.portal-login-description {
+    font-size: 18px;
+    color: #454545;
+    line-height: 1.6;
+}
+
+
+/* LABEL DAN INPUT */
+
+.portal-login-form .login-field label {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.portal-login-form .login-field input {
+    box-sizing: border-box;
+    font-size: 18px;
+    height: 56px;
+    border: 1px solid #849282;
+    color: #242424;
+}
+
+.portal-login-form input::placeholder {
+    color: #595959;
+    opacity: 1;
+}
+
+
+/* TOMBOL SHOW / HIDE PASSWORD */
+
+.portal-login-form .toggle-password {
+    width: 44px;
+    height: 44px;
+    right: 4px;
+    color: #454545;
+}
+
+.portal-login-form .toggle-password svg {
+    width: 24px;
+    height: 24px;
+}
+
+.portal-login-form .password-wrapper input {
+    padding-right: 56px;
+}
+
+
+/* TOMBOL MASUK */
+
+.portal-login-form .login-submit {
+    min-height: 56px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* BANTUAN DAN PESAN KESALAHAN */
+
+.portal-login-form .login-help {
+    font-size: 16px;
+    color: #454545;
+    line-height: 1.7;
+}
+
+.portal-login-form .login-error {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* INDIKATOR FOKUS KEYBOARD */
+
+.login-page a:focus-visible,
+.login-page button:focus-visible {
+    outline: 3px solid #24752D;
+    outline-offset: 4px;
+}
+
+
+/* FOOTER */
+
+.portal-login-footer {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #FFFFFF;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .portal-login-intro,
+    .portal-login-form {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .portal-login-layout {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+    }
+
+    .portal-login-main {
+        padding: 20px 16px;
+    }
+
+    .portal-login-intro,
+    .portal-login-form {
+        padding: 24px;
+    }
+
+    .portal-login-intro h1 {
+        font-size: 28px;
+    }
+
+    .portal-login-form h2 {
+        font-size: 28px;
+    }
+
+    .portal-login-nav .school-name {
+        font-size: 20px;
+    }
+
+    .portal-login-nav .school-subtitle {
+        font-size: 12px;
+    }
+
+    .portal-login-nav .back-home {
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   18. PORTAL GURU
+========================================= */
+
+body.guru-page {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F4F6F2;
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: #242424;
+}
+
+.guru-page *,
+.guru-page *::before,
+.guru-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   18.1 LAYOUT UTAMA
+========================================= */
+
+.guru-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.guru-main-area {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+
+/* =========================================
+   18.2 SIDEBAR GURU
+========================================= */
+
+.guru-sidebar {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    border-right: 1px solid #DDE3DA;
+}
+
+.guru-sidebar-identity {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 124px;
+    padding: 24px;
+    background-color: #194B23;
+}
+
+.guru-sidebar-school {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.guru-sidebar-subtitle {
+    font-size: 18px;
+    color: #FFFFFF;
+}
+
+.guru-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 16px;
+}
+
+.guru-menu-label {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    color: #454545;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.guru-menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #242424;
+    text-decoration: none;
+}
+
+a.guru-menu-link:hover {
+    background-color: #E8EFE3;
+    color: #194B23;
+}
+
+a.guru-menu-link.active {
+    background-color: #24752D;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.guru-menu-link.menu-disabled {
+    background-color: #F4F6F2;
+    color: #626B61;
+    cursor: not-allowed;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.guru-menu-link.menu-disabled::after {
+    content: "Belum tersedia";
+    font-size: 14px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   18.3 TOMBOL LOGOUT
+========================================= */
+
+.guru-sidebar-bottom {
+    margin-top: auto;
+    padding: 24px 16px;
+    border-top: 1px solid #DDE3DA;
+}
+
+.guru-logout-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #A52A2A;
+    border-radius: 4px;
+    color: #A52A2A;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.guru-logout-button:hover {
+    background-color: #FDECEC;
+}
+
+
+/* =========================================
+   18.4 HEADER GURU
+========================================= */
+
+.guru-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #DDE3DA;
+}
+
+.guru-header-topbar {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 8px 28px;
+    background-color: #194B23;
+    color: #FFFFFF;
+    font-size: 15px;
+}
+
+.guru-header-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 88px;
+    padding: 18px 28px;
+}
+
+.guru-page-title {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #194B23;
+    margin: 0 0 4px;
+}
+
+.guru-page-subtitle {
+    font-size: 16px;
+    color: #454545;
+    margin: 0;
+}
+
+
+/* INFORMASI AKUN */
+
+.guru-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.guru-account-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #E8EFE3;
+    color: #24752D;
+}
+
+.guru-account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.guru-account-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #242424;
+    overflow-wrap: anywhere;
+}
+
+.guru-account-role {
+    font-size: 16px;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.5 KONTEN DASHBOARD
+========================================= */
+
+.guru-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+
+.guru-welcome {
+    margin-bottom: 28px;
+}
+
+.guru-welcome h2 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #194B23;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.guru-welcome p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.6 STATISTIK DASHBOARD
+========================================= */
+
+.guru-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.guru-stat-card {
+    min-width: 0;
+    padding: 24px;
+    background-color: #FFFFFF;
+    border: 1px solid #DDE3DA;
+    border-top: 4px solid #24752D;
+    border-radius: 4px;
+}
+
+.guru-stat-card h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #194B23;
+    margin-bottom: 14px;
+}
+
+.guru-stat-value {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #194B23;
+    margin-bottom: 12px;
+}
+
+.guru-stat-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.7 PANEL KONTEN
+========================================= */
+
+.guru-content-panel {
+    background-color: #FFFFFF;
+    border: 1px solid #DDE3DA;
+    border-radius: 4px;
+    padding: 24px;
+}
+
+.guru-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #DDE3DA;
+}
+
+.guru-panel-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    color: #194B23;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.guru-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 20px;
+    background-color: #24752D;
+    border-radius: 4px;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+}
+
+.guru-primary-button:hover {
+    background-color: #194B23;
+    color: #FFFFFF;
+}
+
+.guru-empty-state {
+    padding: 32px 0;
+}
+
+.guru-empty-state p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.8 FOOTER PORTAL
+========================================= */
+
+.guru-footer {
+    padding: 20px 28px;
+    border-top: 1px solid #DDE3DA;
+    background-color: #FFFFFF;
+}
+
+.guru-footer p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #454545;
+    margin: 0;
+}
+
+
+/* =========================================
+   18.9 AKSESIBILITAS KEYBOARD
+========================================= */
+
+.guru-page a:focus-visible,
+.guru-page button:focus-visible {
+    outline: 3px solid #194B23;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   18.10 RESPONSIVE
+========================================= */
+
+@media (max-width: 1300px) {
+
+    .guru-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+
+    .guru-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .guru-content {
+        padding: 20px;
+    }
+
+    .guru-header-main {
+        flex-wrap: wrap;
+        padding: 18px 20px;
+    }
+
+    .guru-page-title {
+        font-size: 28px;
+    }
+
+    .guru-sidebar-school {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .guru-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .guru-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #DDE3DA;
+    }
+
+    .guru-sidebar-identity {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .guru-sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .guru-menu-label {
+        grid-column: 1 / -1;
+    }
+
+    .guru-menu-link {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .guru-sidebar-bottom {
+        padding: 16px;
+    }
+
+    .guru-header-topbar {
+        padding: 8px 16px;
+    }
+
+    .guru-header-main {
+        padding: 20px 16px;
+    }
+
+    .guru-content {
+        padding: 20px 16px;
+    }
+
+    .guru-stat-card,
+    .guru-content-panel {
+        padding: 20px;
+    }
+
+    .guru-footer {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .guru-statistics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .guru-page-title,
+    .guru-welcome h2 {
+        font-size: 24px;
+    }
+
+    .guru-panel-heading h2 {
+        font-size: 22px;
+    }
+
+    .guru-primary-button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   19. TABEL DATA PORTAL GURU
+========================================= */
+
+.guru-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 24px;
+    border: 1px solid #DDE3DA;
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   19.1 STRUKTUR TABEL
+========================================= */
+
+.guru-data-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    font-size: 18px;
+    text-align: left;
+}
+
+
+/* JUDUL KOLOM */
+
+.guru-data-table thead {
+    background-color: #E8EFE3;
+}
+
+.guru-data-table th {
+    padding: 18px 20px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #194B23;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 2px solid #DDE3DA;
+}
+
+
+/* ISI TABEL */
+
+.guru-data-table td {
+    padding: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #242424;
+    vertical-align: middle;
+    border-bottom: 1px solid #DDE3DA;
+}
+
+.guru-data-table tbody tr:nth-child(even) {
+    background-color: #F7F9F6;
+}
+
+.guru-data-table tbody tr:hover {
+    background-color: #EEF3EB;
+}
+
+.guru-data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* KOLOM TANGGAL */
+
+.guru-data-table td:first-child {
+    white-space: nowrap;
+}
+
+
+/* KOLOM HALAMAN */
+
+.guru-data-table th:nth-child(4),
+.guru-data-table td:nth-child(4) {
+    text-align: center;
+}
+
+
+/* =========================================
+   19.2 STATUS PEMBELAJARAN
+========================================= */
+
+.guru-status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.guru-status.status-lancar {
+    background-color: #E3F0DF;
+    color: #194B23;
+}
+
+.guru-status.status-mengulang {
+    background-color: #FFF0CC;
+    color: #805000;
+}
+
+.guru-status.status-lain {
+    background-color: #EAEAEA;
+    color: #454545;
+}
+
+
+/* =========================================
+   19.3 BAGIAN BAWAH TABEL
+========================================= */
+
+.guru-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.guru-table-footer p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #454545;
+    margin: 0;
+}
+
+.guru-view-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #24752D;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.guru-view-all:hover {
+    color: #194B23;
+}
+
+
+/* =========================================
+   19.4 RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .guru-data-table th,
+    .guru-data-table td {
+        padding: 14px 16px;
+    }
+
+    .guru-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+/* =========================================
+   20. HALAMAN PROGRESS QIROATI
+========================================= */
+
+.progress-total {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #454545;
+    margin-top: 16px;
+}
+
+
+/* =========================================
+   20.1 TABEL PROGRESS
+========================================= */
+
+.progress-data-table {
+    min-width: 1000px;
+}
+
+.progress-data-table td:first-child {
+    white-space: normal;
+    min-width: 160px;
+    font-weight: 600;
+}
+
+.progress-data-table th:nth-child(2),
+.progress-data-table td:nth-child(2) {
+    text-align: center;
+}
+
+.progress-data-table td:nth-child(3) {
+    white-space: nowrap;
+}
+
+.progress-data-table th,
+.progress-data-table td {
+    padding: 16px;
+}
+
+.progress-data-table .progress-note {
+    min-width: 180px;
+    max-width: 320px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   20.2 TOMBOL TAMBAH PROGRESS
+========================================= */
+
+.progress-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 12px 22px;
+
+    background-color: #24752D;
+    color: #FFFFFF;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.progress-btn-primary:hover {
+    background-color: #194B23;
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   20.3 TOMBOL AKSI
+========================================= */
+
+.progress-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.progress-actions form {
+    margin: 0;
+}
+
+.progress-btn-edit,
+.progress-btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 8px 16px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+/* EDIT */
+
+.progress-btn-edit {
+    background-color: #FFFFFF;
+    color: #24752D;
+    border: 1px solid #24752D;
+}
+
+.progress-btn-edit:hover {
+    background-color: #E8EFE3;
+    color: #194B23;
+}
+
+
+/* HAPUS */
+
+.progress-btn-delete {
+    background-color: #FFFFFF;
+    color: #B42318;
+    border: 1px solid #B42318;
+}
+
+.progress-btn-delete:hover {
+    background-color: #B42318;
+    color: #FFFFFF;
+}
+
+
+/* FOKUS NAVIGASI KEYBOARD */
+
+.progress-btn-primary:focus-visible,
+.progress-btn-edit:focus-visible,
+.progress-btn-delete:focus-visible,
+.guru-table-wrapper:focus-visible {
+    outline: 3px solid #24752D;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   20.4 RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .progress-btn-primary {
+        width: 100%;
+    }
+
+    .progress-data-table th,
+    .progress-data-table td {
+        padding: 14px;
+    }
+
+}
+
+/* =========================================
+   21. FORMULIR PROGRESS QIROATI
+========================================= */
+
+.progress-back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 16px;
+    color: #24752D;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.progress-back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   21.1 LAYOUT FORMULIR
+========================================= */
+
+.progress-form {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.progress-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 24px;
+}
+
+.progress-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.progress-field-full {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   21.2 LABEL DAN INPUT
+========================================= */
+
+.progress-field > label,
+.progress-field > legend {
+    font-size: 18px;
+    font-weight: 600;
+    color: #242424;
+    line-height: 1.5;
+}
+
+.progress-field input:not([type="radio"]),
+.progress-field select,
+.progress-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 18px;
+    line-height: 1.5;
+
+    color: #242424;
+    background-color: #FFFFFF;
+
+    border: 1px solid #8C9B88;
+    border-radius: 4px;
+}
+
+.progress-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.progress-field input[readonly] {
+    background-color: #F4F6F2;
+    color: #454545;
+}
+
+.progress-field input::placeholder,
+.progress-field textarea::placeholder {
+    color: #687267;
+    opacity: 1;
+}
+
+.progress-field input:focus,
+.progress-field select:focus,
+.progress-field textarea:focus {
+    border-color: #24752D;
+    outline: 2px solid #24752D;
+    outline-offset: 2px;
+}
+
+.progress-field small {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #454545;
+}
+
+
+/* =========================================
+   21.3 PILIHAN STATUS
+========================================= */
+
+fieldset.progress-field {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.progress-field legend {
+    margin-bottom: 12px;
+}
+
+.progress-status-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.progress-radio {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 58px;
+    padding: 14px 18px;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    border: 1px solid;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.progress-radio input[type="radio"] {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #24752D;
+    cursor: pointer;
+}
+
+.progress-radio-lancar {
+    background-color: #E8EFE3;
+    border-color: #24752D;
+    color: #194B23;
+}
+
+.progress-radio-mengulang {
+    background-color: #FFF5DC;
+    border-color: #B78C37;
+    color: #805000;
+}
+
+.progress-radio:has(input:checked) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.progress-radio:focus-within {
+    outline: 3px solid #24752D;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   21.4 PESAN KESALAHAN
+========================================= */
+
+.progress-alert {
+    margin-top: 20px;
+    padding: 16px 20px;
+
+    font-size: 17px;
+    line-height: 1.7;
+
+    border: 1px solid;
+    border-left-width: 4px;
+    border-radius: 4px;
+}
+
+.progress-alert-error {
+    background-color: #FDECEC;
+    color: #991B1B;
+    border-color: #B42318;
+}
+
+.progress-alert-warning {
+    background-color: #FFF5DC;
+    color: #805000;
+    border-color: #B78C37;
+}
+
+
+/* =========================================
+   21.5 TOMBOL FORMULIR
+========================================= */
+
+.progress-form-hint {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #454545;
+}
+
+.progress-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-top: 24px;
+    padding-top: 24px;
+
+    border-top: 1px solid #DDE3DA;
+}
+
+.progress-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 12px 24px;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    color: #454545;
+    background-color: #FFFFFF;
+
+    border: 1px solid #8C9B88;
+    border-radius: 4px;
+
+    text-decoration: none;
+}
+
+.progress-btn-secondary:hover {
+    background-color: #F4F6F2;
+}
+
+.progress-form .progress-btn-primary {
+    font-family: inherit;
+    border: 1px solid #24752D;
+    cursor: pointer;
+}
+
+.progress-form .progress-btn-primary:disabled {
+    background-color: #DDE3DA;
+    border-color: #DDE3DA;
+    color: #626B61;
+    cursor: not-allowed;
+}
+
+.progress-btn-secondary:focus-visible,
+.progress-back-link:focus-visible {
+    outline: 3px solid #24752D;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   21.6 RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .progress-form-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .progress-status-options {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .progress-form-actions a,
+    .progress-form-actions button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+/* =========================================
+   22. MODAL HAPUS PROGRESS QIROATI
+========================================= */
+
+.progress-delete-modal:not([open]) {
+    display: none;
+}
+
+.progress-delete-modal[open] {
+    display: block;
+}
+
+.progress-delete-modal {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 32px);
+    max-width: 560px;
+    max-height: 90vh;
+
+    padding: 0;
+    margin: auto;
+
+    font-family: var(--font-body, Arial, sans-serif);
+
+    color: #242424;
+    background-color: #FFFFFF;
+
+    border: 1px solid #DDE3DA;
+    border-radius: 8px;
+
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.progress-delete-modal::backdrop {
+    background-color: rgba(15, 30, 18, 0.65);
+}
+
+.progress-modal-content {
+    padding: 28px;
+}
+
+
+/* =========================================
+   22.1 IKON DAN JUDUL
+========================================= */
+
+.progress-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    margin-bottom: 20px;
+
+    background-color: #FDECEC;
+    color: #B42318;
+
+    border-radius: 50%;
+}
+
+.progress-modal-content h2 {
+    font-family: var(--font-heading, Arial, sans-serif);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #242424;
+
+    margin: 0 0 12px;
+}
+
+.progress-modal-content > p {
+    font-size: 18px;
+    line-height: 1.6;
+
+    color: #454545;
+}
+
+
+/* =========================================
+   22.2 DETAIL DATA PROGRESS
+========================================= */
+
+.progress-delete-details {
+    display: flex;
+    flex-direction: column;
+
+    margin: 24px 0;
+    padding: 18px 20px;
+
+    background-color: #F4F6F2;
+
+    border: 1px solid #DDE3DA;
+    border-radius: 4px;
+}
+
+.progress-delete-details > div {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 16px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #DDE3DA;
+}
+
+.progress-delete-details > div:last-child {
+    border-bottom: none;
+}
+
+.progress-delete-details dt {
+    font-size: 17px;
+    color: #454545;
+}
+
+.progress-delete-details dd {
+    margin: 0;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    color: #242424;
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   22.3 PERINGATAN PENGHAPUSAN
+========================================= */
+
+.progress-delete-warning {
+    padding: 16px 18px;
+
+    background-color: #FDECEC;
+    color: #991B1B;
+
+    border-left: 4px solid #B42318;
+    border-radius: 4px;
+
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.progress-delete-warning p {
+    margin: 4px 0 0;
+}
+
+
+/* =========================================
+   22.4 TOMBOL MODAL
+========================================= */
+
+.progress-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 24px;
+    padding-top: 24px;
+
+    border-top: 1px solid #DDE3DA;
+}
+
+.progress-modal-actions button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.progress-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 12px 24px;
+
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+
+    background-color: #B42318;
+    color: #FFFFFF;
+
+    border: 1px solid #B42318;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.progress-btn-danger:hover {
+    background-color: #991B1B;
+}
+
+.progress-btn-danger:focus-visible {
+    outline: 3px solid #B42318;
+    outline-offset: 3px;
+}
+
+.progress-btn-danger:disabled {
+    background-color: #DDE3DA;
+    border-color: #DDE3DA;
+    color: #626B61;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   22.5 RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .progress-modal-content {
+        padding: 20px;
+    }
+
+    .progress-modal-content h2 {
+        font-size: 22px;
+    }
+
+    .progress-delete-details {
+        padding: 12px;
+    }
+
+    .progress-delete-details > div {
+        grid-template-columns: 105px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .progress-modal-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .progress-modal-actions button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+/* =========================================
+   23. NAVIGASI MOBILE PORTAL GURU
+========================================= */
+.guru-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+.guru-mobile-toggle { display: none; }
+.guru-icon-close { display: none; }
+@media (max-width: 768px) {
+    .guru-sidebar-identity {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+    .guru-sidebar-brand { gap: 2px; }
+    .guru-sidebar-school { font-size: 20px; line-height: 1.35; }
+    .guru-sidebar-subtitle { font-size: 16px; }
+    .guru-menu-ready .guru-mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 48px;
+        padding: 8px 10px;
+        flex-shrink: 0;
+        border: 1px solid #AFC9AF;
+        border-radius: 4px;
+        background: transparent;
+        color: #FFFFFF;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .guru-page .guru-mobile-toggle:focus-visible { outline-color: #EBCB24; }
+    .guru-menu-ready:not(.guru-menu-open) .guru-sidebar-nav,
+    .guru-menu-ready:not(.guru-menu-open) .guru-sidebar-bottom { display: none; }
+    .guru-menu-open .guru-icon-menu { display: none; }
+    .guru-menu-open .guru-icon-close { display: inline; }
+    .guru-sidebar-nav { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; }
+    .guru-menu-label { margin-bottom: 4px; }
+    .guru-menu-link { min-height: 48px; font-size: 17px; }
+    .guru-sidebar-bottom { padding: 12px 16px; }
+    .guru-header-topbar { display: none; }
+    .guru-header-main { padding: 14px 16px; gap: 12px; min-height: auto; }
+    .guru-page-title { font-size: 22px; }
+    .guru-page-subtitle { font-size: 15px; }
+    .guru-account-icon { width: 44px; height: 44px; }
+    .guru-account-info { gap: 0; }
+    .guru-content { padding: 16px; }
+    .guru-welcome { margin-bottom: 20px; }
+}
+@media (max-width: 360px) {
+    .guru-sidebar-school { font-size: 18px; }
+    .guru-menu-ready .guru-mobile-toggle { padding: 8px; }
+}
+/* =========================================
+   24. RESPONSIVE CARD PROGRESS QIROATI
+========================================= */
+.progress-responsive-table .progress-cell-label { display: none; }
+@media (max-width: 768px) {
+    .progress-list-page .guru-welcome h2 { display: none; }
+    .progress-list-page .guru-content-panel { padding: 14px; min-width: 0; }
+    .progress-responsive-wrapper { border: 0; border-radius: 0; overflow: visible; }
+    .guru-data-table.progress-responsive-table { display: block; width: 100%; min-width: 0; }
+    .progress-responsive-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .progress-responsive-table tbody { display: grid; gap: 16px; }
+    .progress-responsive-table tbody tr { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; padding: 14px; border: 1px solid #DDE3DA; border-radius: 6px; background: #FFFFFF; }
+    .progress-responsive-table tbody tr:nth-child(even), .progress-responsive-table tbody tr:hover { background: #FFFFFF; }
+    .progress-responsive-table tbody td { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border: 0; font-size: 17px; text-align: left; white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+    .progress-responsive-table td > span:last-child { min-width: 0; text-align: right; }
+    .progress-responsive-table .progress-cell-label { display: block; color: #454545; font-size: 16px; }
+    .progress-responsive-table td.progress-card-name { display: block; color: #194B23; font-weight: 700; font-size: 19px; border-bottom: 1px solid #DDE3DA; padding-bottom: 12px; }
+    .progress-responsive-table .progress-card-name .progress-cell-label { font-weight: 400; margin-bottom: 4px; }
+    .progress-responsive-table td.progress-note { display: block; max-width: none; background: #F4F6F2; padding: 12px; margin: 8px 0; border-radius: 4px; }
+    .progress-responsive-table .progress-note .progress-cell-label { font-weight: 600; margin-bottom: 4px; }
+    .progress-responsive-table td.progress-card-actions { display: block; padding: 12px 0 0; border-top: 1px solid #DDE3DA; }
+    .progress-responsive-table .progress-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .progress-responsive-table .progress-actions form { margin: 0; min-width: 0; }
+    .progress-responsive-table .progress-btn-edit, .progress-responsive-table .progress-btn-delete { width: 100%; min-height: 48px; padding: 8px; justify-content: center; }
+}

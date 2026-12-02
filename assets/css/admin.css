@@ -1,0 +1,594 @@
+/* =========================================
+   18. PORTAL ADMIN
+========================================= */
+
+body.admin-page {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F4F6F2;
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: #242424;
+}
+
+.admin-page *,
+.admin-page *::before,
+.admin-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   18.1 LAYOUT UTAMA
+========================================= */
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.admin-main-area {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+
+/* =========================================
+   18.2 SIDEBAR ADMIN
+========================================= */
+
+.admin-sidebar {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    border-right: 1px solid #DDE3DA;
+}
+
+.admin-sidebar-identity {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 124px;
+    padding: 24px;
+    background-color: #194B23;
+}
+
+.admin-sidebar-school {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.admin-sidebar-subtitle {
+    font-size: 18px;
+    color: #FFFFFF;
+}
+
+.admin-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 16px;
+}
+
+.admin-menu-label {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    color: #454545;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.admin-menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #242424;
+    text-decoration: none;
+}
+
+a.admin-menu-link:hover {
+    background-color: #E8EFE3;
+    color: #194B23;
+}
+
+a.admin-menu-link.active {
+    background-color: #24752D;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.admin-menu-link.menu-disabled {
+    background-color: #F4F6F2;
+    color: #626B61;
+    cursor: not-allowed;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.admin-menu-link.menu-disabled::after {
+    content: "Belum tersedia";
+    font-size: 14px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   18.3 TOMBOL LOGOUT
+========================================= */
+
+.admin-sidebar-bottom {
+    margin-top: auto;
+    padding: 24px 16px;
+    border-top: 1px solid #DDE3DA;
+}
+
+.admin-logout-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #A52A2A;
+    border-radius: 4px;
+    color: #A52A2A;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-logout-button:hover {
+    background-color: #FDECEC;
+}
+
+
+/* =========================================
+   18.4 HEADER ADMIN
+========================================= */
+
+.admin-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #DDE3DA;
+}
+
+.admin-header-topbar {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 8px 28px;
+    background-color: #194B23;
+    color: #FFFFFF;
+    font-size: 15px;
+}
+
+.admin-header-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 88px;
+    padding: 18px 28px;
+}
+
+.admin-page-title {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #194B23;
+    margin: 0 0 4px;
+}
+
+.admin-page-subtitle {
+    font-size: 16px;
+    color: #454545;
+    margin: 0;
+}
+
+
+/* INFORMASI AKUN */
+
+.admin-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.admin-account-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #E8EFE3;
+    color: #24752D;
+}
+
+.admin-account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.admin-account-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #242424;
+    overflow-wrap: anywhere;
+}
+
+.admin-account-role {
+    font-size: 16px;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.5 KONTEN DASHBOARD
+========================================= */
+
+.admin-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+
+.admin-welcome {
+    margin-bottom: 28px;
+}
+
+.admin-welcome h2 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #194B23;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.admin-welcome p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.6 STATISTIK DASHBOARD
+========================================= */
+
+.admin-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.admin-stat-card {
+    min-width: 0;
+    padding: 24px;
+    background-color: #FFFFFF;
+    border: 1px solid #DDE3DA;
+    border-top: 4px solid #24752D;
+    border-radius: 4px;
+}
+
+.admin-stat-card h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #194B23;
+    margin-bottom: 14px;
+}
+
+.admin-stat-value {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #194B23;
+    margin-bottom: 12px;
+}
+
+.admin-stat-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.7 PANEL KONTEN
+========================================= */
+
+.admin-content-panel {
+    background-color: #FFFFFF;
+    border: 1px solid #DDE3DA;
+    border-radius: 4px;
+    padding: 24px;
+}
+
+.admin-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #DDE3DA;
+}
+
+.admin-panel-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    color: #194B23;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.admin-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 20px;
+    background-color: #24752D;
+    border-radius: 4px;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+}
+
+.admin-primary-button:hover {
+    background-color: #194B23;
+    color: #FFFFFF;
+}
+
+.admin-empty-state {
+    padding: 32px 0;
+}
+
+.admin-empty-state p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.8 FOOTER PORTAL
+========================================= */
+
+.admin-footer {
+    padding: 20px 28px;
+    border-top: 1px solid #DDE3DA;
+    background-color: #FFFFFF;
+}
+
+.admin-footer p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #454545;
+    margin: 0;
+}
+
+
+/* =========================================
+   18.9 AKSESIBILITAS KEYBOARD
+========================================= */
+
+.admin-page a:focus-visible,
+.admin-page button:focus-visible {
+    outline: 3px solid #194B23;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   18.10 RESPONSIVE
+========================================= */
+
+@media (max-width: 1300px) {
+
+    .admin-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+
+    .admin-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .admin-content {
+        padding: 20px;
+    }
+
+    .admin-header-main {
+        flex-wrap: wrap;
+        padding: 18px 20px;
+    }
+
+    .admin-page-title {
+        font-size: 28px;
+    }
+
+    .admin-sidebar-school {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .admin-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #DDE3DA;
+    }
+
+    .admin-sidebar-identity {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .admin-sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .admin-menu-label {
+        grid-column: 1 / -1;
+    }
+
+    .admin-menu-link {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .admin-sidebar-bottom {
+        padding: 16px;
+    }
+
+    .admin-header-topbar {
+        padding: 8px 16px;
+    }
+
+    .admin-header-main {
+        padding: 20px 16px;
+    }
+
+    .admin-content {
+        padding: 20px 16px;
+    }
+
+    .admin-stat-card,
+    .admin-content-panel {
+        padding: 20px;
+    }
+
+    .admin-footer {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .admin-statistics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-page-title,
+    .admin-welcome h2 {
+        font-size: 24px;
+    }
+
+    .admin-panel-heading h2 {
+        font-size: 22px;
+    }
+
+    .admin-primary-button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   23. NAVIGASI MOBILE PORTAL ADMIN
+========================================= */
+.admin-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+.admin-mobile-toggle { display: none; }
+.admin-icon-close { display: none; }
+@media (max-width: 768px) {
+    .admin-sidebar-identity {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+    .admin-sidebar-brand { gap: 2px; }
+    .admin-sidebar-school { font-size: 20px; line-height: 1.35; }
+    .admin-sidebar-subtitle { font-size: 16px; }
+    .admin-menu-ready .admin-mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 48px;
+        padding: 8px 10px;
+        flex-shrink: 0;
+        border: 1px solid #AFC9AF;
+        border-radius: 4px;
+        background: transparent;
+        color: #FFFFFF;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .admin-page .admin-mobile-toggle:focus-visible { outline-color: #EBCB24; }
+    .admin-menu-ready:not(.admin-menu-open) .admin-sidebar-nav,
+    .admin-menu-ready:not(.admin-menu-open) .admin-sidebar-bottom { display: none; }
+    .admin-menu-open .admin-icon-menu { display: none; }
+    .admin-menu-open .admin-icon-close { display: inline; }
+    .admin-sidebar-nav { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; }
+    .admin-menu-label { margin-bottom: 4px; }
+    .admin-menu-link { min-height: 48px; font-size: 17px; }
+    .admin-sidebar-bottom { padding: 12px 16px; }
+    .admin-header-topbar { display: none; }
+    .admin-header-main { padding: 14px 16px; gap: 12px; min-height: auto; }
+    .admin-page-title { font-size: 22px; }
+    .admin-page-subtitle { font-size: 15px; }
+    .admin-account-icon { width: 44px; height: 44px; }
+    .admin-account-info { gap: 0; }
+    .admin-content { padding: 16px; }
+    .admin-welcome { margin-bottom: 20px; }
+}
+@media (max-width: 360px) {
+    .admin-sidebar-school { font-size: 18px; }
+    .admin-menu-ready .admin-mobile-toggle { padding: 8px; }
+}
+
+/* Penyesuaian navigasi Admin: lebih ringkas, tanpa label berulang. */
+.admin-sidebar-nav { gap: 3px; padding: 18px 16px; }
+.admin-menu-label { margin-bottom: 4px; }
+.admin-menu-group { border-top: 1px solid var(--color-border); margin-top: 12px; padding-top: 12px; }
+.admin-menu-link { min-height: 44px; padding: 8px 12px; font-size: 17px; }
+.admin-menu-link.menu-disabled { background: transparent; color: #626B61; display: flex; flex-direction: row; align-items: center; }
+.admin-menu-link.menu-disabled::after { content: none; }
+.admin-layout > * { min-width: 0; }
+.admin-layout-notice { margin-top: 12px; color: var(--color-muted); }
+@media (max-width: 768px) {
+    .admin-sidebar-nav { padding: 12px 16px; }
+    .admin-menu-link { min-height: 48px; }
+}

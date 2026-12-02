@@ -1,0 +1,45 @@
+
+# ==========================================
+# KONFIGURASI DATABASE DAN KREDENSIAL
+# ==========================================
+/config/db.php
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# FILE PENGUJIAN
+# ==========================================
+/test.php
+/reset_password*.php
+
+# ==========================================
+# BACKUP DAN DATABASE PRIVAT
+# ==========================================
+backup*/
+*.sql
+!/database/monitoring_qiroati_tahfidz.sql
+*.zip
+*.rar
+*.bak
+
+# ==========================================
+# LOG DAN FILE SEMENTARA
+# ==========================================
+*.log
+*.tmp
+
+# ==========================================
+# KONFIGURASI EDITOR
+# ==========================================
+.vscode/
+.idea/
+
+# ==========================================
+# FILE SISTEM OPERASI
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+# File backup
+*_backup.*

@@ -1,0 +1,1585 @@
+/* =========================================
+   18. PORTAL GURU
+========================================= */
+
+body.ortu-page {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F4F6F2;
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: #242424;
+}
+
+.ortu-page *,
+.ortu-page *::before,
+.ortu-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   18.1 LAYOUT UTAMA
+========================================= */
+
+.ortu-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.ortu-main-area {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+
+/* =========================================
+   18.2 SIDEBAR GURU
+========================================= */
+
+.ortu-sidebar {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFFFFF;
+    border-right: 1px solid #DDE3DA;
+}
+
+.ortu-sidebar-identity {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 124px;
+    padding: 24px;
+    background-color: #194B23;
+}
+
+.ortu-sidebar-school {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.ortu-sidebar-subtitle {
+    font-size: 18px;
+    color: #FFFFFF;
+}
+
+.ortu-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 16px;
+}
+
+.ortu-menu-label {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    color: #454545;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.ortu-menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #242424;
+    text-decoration: none;
+}
+
+a.ortu-menu-link:hover {
+    background-color: #E8EFE3;
+    color: #194B23;
+}
+
+a.ortu-menu-link.active {
+    background-color: #24752D;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.ortu-menu-link.menu-disabled {
+    background-color: #F4F6F2;
+    color: #626B61;
+    cursor: not-allowed;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.ortu-menu-link.menu-disabled::after {
+    content: "Belum tersedia";
+    font-size: 14px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   18.3 TOMBOL LOGOUT
+========================================= */
+
+.ortu-sidebar-bottom {
+    margin-top: auto;
+    padding: 24px 16px;
+    border-top: 1px solid #DDE3DA;
+}
+
+.ortu-logout-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #A52A2A;
+    border-radius: 4px;
+    color: #A52A2A;
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ortu-logout-button:hover {
+    background-color: #FDECEC;
+}
+
+
+/* =========================================
+   18.4 HEADER GURU
+========================================= */
+
+.ortu-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #DDE3DA;
+}
+
+.ortu-header-topbar {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 8px 28px;
+    background-color: #194B23;
+    color: #FFFFFF;
+    font-size: 15px;
+}
+
+.ortu-header-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 88px;
+    padding: 18px 28px;
+}
+
+.ortu-page-title {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #194B23;
+    margin: 0 0 4px;
+}
+
+.ortu-page-subtitle {
+    font-size: 16px;
+    color: #454545;
+    margin: 0;
+}
+
+
+/* INFORMASI AKUN */
+
+.ortu-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ortu-account-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #E8EFE3;
+    color: #24752D;
+}
+
+.ortu-account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ortu-account-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #242424;
+    overflow-wrap: anywhere;
+}
+
+.ortu-account-role {
+    font-size: 16px;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.5 KONTEN DASHBOARD
+========================================= */
+
+.ortu-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+
+.ortu-welcome {
+    margin-bottom: 28px;
+}
+
+.ortu-welcome h2 {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #194B23;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.ortu-welcome p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.6 STATISTIK DASHBOARD
+========================================= */
+
+.ortu-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, max-content));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.ortu-stat-card {
+    min-width: 0;
+    padding: 1rem;
+    background-color: #FFFFFF;
+    border: 1px solid #DDE3DA;
+    border-top: 0.25em solid #24752D;
+    border-radius: 0.25em;
+    display: grid;
+grid-template-rows: 1fr auto 1fr;
+align-items: center;
+
+}
+
+.ortu-sname-stat-card {
+    min-width: 0;
+    padding: 1rem;
+    background-color: #FFFFFF;
+    border: 3px solid #24752D;
+    border-top: 0.25em solid #ffffff;
+    border-radius: 0.25em;
+    display: grid;
+grid-template-rows: 1fr auto 1fr;
+align-items: center;
+    
+}
+
+.ortu-stat-card h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #194B23;
+    grid-row: 1;
+align-self: start;
+margin: 0 0 0.5rem 0;
+    
+}
+
+.ortu-sname-stat-card h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #194B23;
+    grid-row: 1;
+align-self: start;
+margin: 0 0 0.5rem 0;
+}
+
+.ortu-stat-value {
+     font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #194B23;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    display: block;
+    width: min-content;
+    white-space: normal;
+    
+}
+
+.ortu-jilid-value {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #194B23;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    display: block;
+    width: max-content;
+    white-space: normal;
+}
+
+.ortu-sname-value {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #194B23;
+    margin-bottom: 0px;
+    margin-left: 0px;
+    display: block;
+    width: min-content;
+    white-space: normal;
+}
+
+.ortu-stat-description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #454545;
+    grid-row: 3;
+align-self: end;
+margin: 0.5rem 0 0 0;
+}
+
+
+/* =========================================
+   18.7 PANEL KONTEN
+========================================= */
+
+.ortu-content-panel {
+    background-color: #FFFFFF;
+    border: 1px solid #DDE3DA;
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 10px;
+}
+
+.ortu-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #DDE3DA;
+}
+
+.ortu-s-ident {
+    display: grid;
+    grid-template-columns: 45% auto;
+    justify-content: start;
+    column-gap: 4rem;
+    
+}
+
+.ortu-panel-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 600;
+    color: #194B23;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.ortu-panel-s-ident {
+    font-size: 25px;
+    font-weight: 70;
+    color: #868686;
+    line-height: 1.4;;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+}
+
+
+
+.ortu-panel-s-ident-c {
+    font-size: 25px;
+    font-weight: 700;
+    color: #2b2b2b;
+    line-height: 1.4;;
+    margin: 0;
+}
+
+.ortu-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 20px;
+    background-color: #24752D;
+    border-radius: 4px;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+}
+
+.ortu-primary-button:hover {
+    background-color: #194B23;
+    color: #FFFFFF;
+}
+
+.ortu-empty-state {
+    padding: 32px 0;
+}
+
+.ortu-empty-state p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #454545;
+}
+
+
+/* =========================================
+   18.8 FOOTER PORTAL
+========================================= */
+
+.ortu-footer {
+    padding: 20px 28px;
+    border-top: 1px solid #DDE3DA;
+    background-color: #FFFFFF;
+}
+
+.ortu-footer p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #454545;
+    margin: 0;
+}
+
+
+/* =========================================
+   18.9 AKSESIBILITAS KEYBOARD
+========================================= */
+
+.ortu-page a:focus-visible,
+.ortu-page button:focus-visible {
+    outline: 3px solid #194B23;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   18.10 RESPONSIVE
+========================================= */
+
+@media (max-width: 1300px) {
+
+    .ortu-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+
+    .ortu-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .ortu-content {
+        padding: 20px;
+    }
+
+    .ortu-header-main {
+        flex-wrap: wrap;
+        padding: 18px 20px;
+    }
+
+    .ortu-page-title {
+        font-size: 28px;
+    }
+
+    .ortu-sidebar-school {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .ortu-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ortu-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #DDE3DA;
+    }
+
+    .ortu-sidebar-identity {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .ortu-sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .ortu-menu-label {
+        grid-column: 1 / -1;
+    }
+
+    .ortu-menu-link {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .ortu-sidebar-bottom {
+        padding: 16px;
+    }
+
+    .ortu-header-topbar {
+        padding: 8px 16px;
+    }
+
+    .ortu-header-main {
+        padding: 20px 16px;
+    }
+
+    .ortu-content {
+        padding: 20px 16px;
+    }
+
+    .ortu-stat-card,
+    .ortu-content-panel {
+        padding: 20px;
+    }
+
+    .ortu-footer {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .ortu-statistics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ortu-page-title,
+    .ortu-welcome h2 {
+        font-size: 24px;
+    }
+
+    .ortu-panel-heading h2 {
+        font-size: 22px;
+    }
+
+    .ortu-primary-button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   19. TABEL DATA PORTAL GURU
+========================================= */
+
+.ortu-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 24px;
+    border: 1px solid #DDE3DA;
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   19.1 STRUKTUR TABEL
+========================================= */
+
+.ortu-data-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    font-size: 18px;
+    text-align: left;
+}
+
+
+/* JUDUL KOLOM */
+
+.ortu-data-table thead {
+    background-color: #E8EFE3;
+}
+
+.ortu-data-table th {
+    padding: 18px 20px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #194B23;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 2px solid #DDE3DA;
+}
+
+
+/* ISI TABEL */
+
+.ortu-data-table td {
+    padding: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #242424;
+    vertical-align: middle;
+    border-bottom: 1px solid #DDE3DA;
+}
+
+.ortu-data-table tbody tr:nth-child(even) {
+    background-color: #F7F9F6;
+}
+
+.ortu-data-table tbody tr:hover {
+    background-color: #EEF3EB;
+}
+
+.ortu-data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* KOLOM TANGGAL */
+
+.ortu-data-table td:first-child {
+    white-space: nowrap;
+}
+
+
+/* KOLOM HALAMAN */
+
+.ortu-data-table th:nth-child(4),
+.ortu-data-table td:nth-child(4) {
+    text-align: center;
+}
+
+
+/* =========================================
+   19.2 STATUS PEMBELAJARAN
+========================================= */
+
+.ortu-status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.ortu-status.status-lancar {
+    background-color: #E3F0DF;
+    color: #194B23;
+}
+
+.ortu-status.status-mengulang {
+    background-color: #FFF0CC;
+    color: #805000;
+}
+
+.ortu-status.status-lain {
+    background-color: #EAEAEA;
+    color: #454545;
+}
+
+
+/* =========================================
+   19.3 BAGIAN BAWAH TABEL
+========================================= */
+
+.ortu-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.ortu-table-footer p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #454545;
+    margin: 0;
+}
+
+.ortu-view-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #24752D;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.ortu-view-all:hover {
+    color: #194B23;
+}
+
+
+/* =========================================
+   19.4 RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .ortu-data-table th,
+    .ortu-data-table td {
+        padding: 14px 16px;
+    }
+
+    .ortu-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+/* =========================================
+   20. HALAMAN PROGRESS QIROATI
+========================================= */
+
+.progress-total {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #454545;
+    margin-top: 16px;
+}
+
+
+/* =========================================
+   20.1 TABEL PROGRESS
+========================================= */
+
+.progress-data-table {
+    min-width: 1000px;
+}
+
+.progress-data-table td:first-child {
+    white-space: normal;
+    min-width: 160px;
+    font-weight: 600;
+}
+
+.progress-data-table th:nth-child(2),
+.progress-data-table td:nth-child(2) {
+    text-align: center;
+}
+
+.progress-data-table td:nth-child(3) {
+    white-space: nowrap;
+}
+
+.progress-data-table th,
+.progress-data-table td {
+    padding: 16px;
+}
+
+.progress-data-table .progress-note {
+    min-width: 180px;
+    max-width: 320px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   20.2 TOMBOL TAMBAH PROGRESS
+========================================= */
+
+.progress-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 12px 22px;
+
+    background-color: #24752D;
+    color: #FFFFFF;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.progress-btn-primary:hover {
+    background-color: #194B23;
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   20.3 TOMBOL AKSI
+========================================= */
+
+.progress-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.progress-actions form {
+    margin: 0;
+}
+
+.progress-btn-edit,
+.progress-btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 8px 16px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+/* EDIT */
+
+.progress-btn-edit {
+    background-color: #FFFFFF;
+    color: #24752D;
+    border: 1px solid #24752D;
+}
+
+.progress-btn-edit:hover {
+    background-color: #E8EFE3;
+    color: #194B23;
+}
+
+
+/* HAPUS */
+
+.progress-btn-delete {
+    background-color: #FFFFFF;
+    color: #B42318;
+    border: 1px solid #B42318;
+}
+
+.progress-btn-delete:hover {
+    background-color: #B42318;
+    color: #FFFFFF;
+}
+
+
+/* FOKUS NAVIGASI KEYBOARD */
+
+.progress-btn-primary:focus-visible,
+.progress-btn-edit:focus-visible,
+.progress-btn-delete:focus-visible,
+.ortu-table-wrapper:focus-visible {
+    outline: 3px solid #24752D;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   20.4 RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .progress-btn-primary {
+        width: 100%;
+    }
+
+    .progress-data-table th,
+    .progress-data-table td {
+        padding: 14px;
+    }
+
+}
+
+/* =========================================
+   21. FORMULIR PROGRESS QIROATI
+========================================= */
+
+.progress-back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 16px;
+    color: #24752D;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.progress-back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   21.1 LAYOUT FORMULIR
+========================================= */
+
+.progress-form {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.progress-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 24px;
+}
+
+.progress-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.progress-field-full {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   21.2 LABEL DAN INPUT
+========================================= */
+
+.progress-field > label,
+.progress-field > legend {
+    font-size: 18px;
+    font-weight: 600;
+    color: #242424;
+    line-height: 1.5;
+}
+
+.progress-field input:not([type="radio"]),
+.progress-field select,
+.progress-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 18px;
+    line-height: 1.5;
+
+    color: #242424;
+    background-color: #FFFFFF;
+
+    border: 1px solid #8C9B88;
+    border-radius: 4px;
+}
+
+.progress-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.progress-field input[readonly] {
+    background-color: #F4F6F2;
+    color: #454545;
+}
+
+.progress-field input::placeholder,
+.progress-field textarea::placeholder {
+    color: #687267;
+    opacity: 1;
+}
+
+.progress-field input:focus,
+.progress-field select:focus,
+.progress-field textarea:focus {
+    border-color: #24752D;
+    outline: 2px solid #24752D;
+    outline-offset: 2px;
+}
+
+.progress-field small {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #454545;
+}
+
+
+/* =========================================
+   21.3 PILIHAN STATUS
+========================================= */
+
+fieldset.progress-field {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.progress-field legend {
+    margin-bottom: 12px;
+}
+
+.progress-status-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.progress-radio {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 58px;
+    padding: 14px 18px;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    border: 1px solid;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.progress-radio input[type="radio"] {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #24752D;
+    cursor: pointer;
+}
+
+.progress-radio-lancar {
+    background-color: #E8EFE3;
+    border-color: #24752D;
+    color: #194B23;
+}
+
+.progress-radio-mengulang {
+    background-color: #FFF5DC;
+    border-color: #B78C37;
+    color: #805000;
+}
+
+.progress-radio:has(input:checked) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.progress-radio:focus-within {
+    outline: 3px solid #24752D;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   21.4 PESAN KESALAHAN
+========================================= */
+
+.progress-alert {
+    margin-top: 20px;
+    padding: 16px 20px;
+
+    font-size: 17px;
+    line-height: 1.7;
+
+    border: 1px solid;
+    border-left-width: 4px;
+    border-radius: 4px;
+}
+
+.progress-alert-error {
+    background-color: #FDECEC;
+    color: #991B1B;
+    border-color: #B42318;
+}
+
+.progress-alert-warning {
+    background-color: #FFF5DC;
+    color: #805000;
+    border-color: #B78C37;
+}
+
+
+/* =========================================
+   21.5 TOMBOL FORMULIR
+========================================= */
+
+.progress-form-hint {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #454545;
+}
+
+.progress-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-top: 24px;
+    padding-top: 24px;
+
+    border-top: 1px solid #DDE3DA;
+}
+
+.progress-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 12px 24px;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    color: #454545;
+    background-color: #FFFFFF;
+
+    border: 1px solid #8C9B88;
+    border-radius: 4px;
+
+    text-decoration: none;
+}
+
+.progress-btn-secondary:hover {
+    background-color: #F4F6F2;
+}
+
+.progress-form .progress-btn-primary {
+    font-family: inherit;
+    border: 1px solid #24752D;
+    cursor: pointer;
+}
+
+.progress-form .progress-btn-primary:disabled {
+    background-color: #DDE3DA;
+    border-color: #DDE3DA;
+    color: #626B61;
+    cursor: not-allowed;
+}
+
+.progress-btn-secondary:focus-visible,
+.progress-back-link:focus-visible {
+    outline: 3px solid #24752D;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   21.6 RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .progress-form-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .progress-status-options {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .progress-form-actions a,
+    .progress-form-actions button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+/* =========================================
+   22. MODAL HAPUS PROGRESS QIROATI
+========================================= */
+
+.progress-delete-modal:not([open]) {
+    display: none;
+}
+
+.progress-delete-modal[open] {
+    display: block;
+}
+
+.progress-delete-modal {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 32px);
+    max-width: 560px;
+    max-height: 90vh;
+
+    padding: 0;
+    margin: auto;
+
+    font-family: var(--font-body, Arial, sans-serif);
+
+    color: #242424;
+    background-color: #FFFFFF;
+
+    border: 1px solid #DDE3DA;
+    border-radius: 8px;
+
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.progress-delete-modal::backdrop {
+    background-color: rgba(15, 30, 18, 0.65);
+}
+
+.progress-modal-content {
+    padding: 28px;
+}
+
+
+/* =========================================
+   22.1 IKON DAN JUDUL
+========================================= */
+
+.progress-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    margin-bottom: 20px;
+
+    background-color: #FDECEC;
+    color: #B42318;
+
+    border-radius: 50%;
+}
+
+.progress-modal-content h2 {
+    font-family: var(--font-heading, Arial, sans-serif);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #242424;
+
+    margin: 0 0 12px;
+}
+
+.progress-modal-content > p {
+    font-size: 18px;
+    line-height: 1.6;
+
+    color: #454545;
+}
+
+
+/* =========================================
+   22.2 DETAIL DATA PROGRESS
+========================================= */
+
+.progress-delete-details {
+    display: flex;
+    flex-direction: column;
+
+    margin: 24px 0;
+    padding: 18px 20px;
+
+    background-color: #F4F6F2;
+
+    border: 1px solid #DDE3DA;
+    border-radius: 4px;
+}
+
+.progress-delete-details > div {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 16px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #DDE3DA;
+}
+
+.progress-delete-details > div:last-child {
+    border-bottom: none;
+}
+
+.progress-delete-details dt {
+    font-size: 17px;
+    color: #454545;
+}
+
+.progress-delete-details dd {
+    margin: 0;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    color: #242424;
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   22.3 PERINGATAN PENGHAPUSAN
+========================================= */
+
+.progress-delete-warning {
+    padding: 16px 18px;
+
+    background-color: #FDECEC;
+    color: #991B1B;
+
+    border-left: 4px solid #B42318;
+    border-radius: 4px;
+
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.progress-delete-warning p {
+    margin: 4px 0 0;
+}
+
+
+/* =========================================
+   22.4 TOMBOL MODAL
+========================================= */
+
+.progress-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 24px;
+    padding-top: 24px;
+
+    border-top: 1px solid #DDE3DA;
+}
+
+.progress-modal-actions button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.progress-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+    padding: 12px 24px;
+
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+
+    background-color: #B42318;
+    color: #FFFFFF;
+
+    border: 1px solid #B42318;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.progress-btn-danger:hover {
+    background-color: #991B1B;
+}
+
+.progress-btn-danger:focus-visible {
+    outline: 3px solid #B42318;
+    outline-offset: 3px;
+}
+
+.progress-btn-danger:disabled {
+    background-color: #DDE3DA;
+    border-color: #DDE3DA;
+    color: #626B61;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   22.5 RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .progress-modal-content {
+        padding: 20px;
+    }
+
+    .progress-modal-content h2 {
+        font-size: 22px;
+    }
+
+    .progress-delete-details {
+        padding: 12px;
+    }
+
+    .progress-delete-details > div {
+        grid-template-columns: 105px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .progress-modal-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .progress-modal-actions button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+/* =========================================
+   23. NAVIGASI MOBILE PORTAL GURU
+========================================= */
+.ortu-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+.ortu-mobile-toggle { display: none; }
+.ortu-icon-close { display: none; }
+@media (max-width: 768px) {
+    .ortu-sidebar-identity {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+    .ortu-sidebar-brand { gap: 2px; }
+    .ortu-sidebar-school { font-size: 20px; line-height: 1.35; }
+    .ortu-sidebar-subtitle { font-size: 16px; }
+    .ortu-menu-ready .ortu-mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 48px;
+        padding: 8px 10px;
+        flex-shrink: 0;
+        border: 1px solid #AFC9AF;
+        border-radius: 4px;
+        background: transparent;
+        color: #FFFFFF;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .ortu-page .ortu-mobile-toggle:focus-visible { outline-color: #EBCB24; }
+    .ortu-menu-ready:not(.ortu-menu-open) .ortu-sidebar-nav,
+    .ortu-menu-ready:not(.ortu-menu-open) .ortu-sidebar-bottom { display: none; }
+    .ortu-menu-open .ortu-icon-menu { display: none; }
+    .ortu-menu-open .ortu-icon-close { display: inline; }
+    .ortu-sidebar-nav { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; }
+    .ortu-menu-label { margin-bottom: 4px; }
+    .ortu-menu-link { min-height: 48px; font-size: 17px; }
+    .ortu-sidebar-bottom { padding: 12px 16px; }
+    .ortu-header-topbar { display: none; }
+    .ortu-header-main { padding: 14px 16px; gap: 12px; min-height: auto; }
+    .ortu-page-title { font-size: 22px; }
+    .ortu-page-subtitle { font-size: 15px; }
+    .ortu-account-icon { width: 44px; height: 44px; }
+    .ortu-account-info { gap: 0; }
+    .ortu-content { padding: 16px; }
+    .ortu-welcome { margin-bottom: 20px; }
+}
+@media (max-width: 360px) {
+    .ortu-sidebar-school { font-size: 18px; }
+    .ortu-menu-ready .ortu-mobile-toggle { padding: 8px; }
+}
+
+.ortu-page .ortu-content-panel { margin-bottom: 20px; min-width:0; }
+.ortu-page .ortu-content-panel h2 {font-family:var(--font-heading);font-size:23px;color:#194B23;margin:0 0 16px;}
+.ortu-page .ortu-content-panel h3 {font-size:20px;color:#194B23;margin:16px 0 12px;}
+.ortu-page .parent-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0;}
+.ortu-page .parent-grid div {min-width:0;overflow-wrap:break-word;}
+.ortu-page .parent-grid span {display:block;color:#555;font-size:16px;}
+.ortu-page .parent-grid strong {display:block;color:#194B23;font-size:20px;}
+.ortu-page .parent-table-wrap {overflow-x:auto;border:1px solid #DDE3DA;border-radius:4px;margin-top:16px;}
+.ortu-page .parent-table {border-collapse:collapse;width:100%;font-size:16px;min-width:760px;}
+.ortu-page .parent-table th,.ortu-page .parent-table td {padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #DDE3DA;overflow-wrap:break-word;}
+.ortu-page .parent-table th {background:#E8EFE3;color:#194B23;white-space:nowrap;}
+.ortu-page .parent-table tr:nth-child(even) td {background:#F4F6F2;}
+.ortu-page .parent-table td:nth-child(2),.ortu-page .parent-table time {white-space:nowrap;}
+.ortu-page .parent-status {display:inline-block;padding:5px 10px;border-radius:4px;font-weight:600;white-space:nowrap;background:#eee;color:#555;}
+.ortu-page .parent-status.good {background:#E8F3E5;color:#194B23;}
+.ortu-page .parent-status.warn {background:#FFF3D6;color:#805500;}
+.ortu-page .parent-status.bad {background:#FCE8E6;color:#A12622;}
+.ortu-page .parent-empty {padding:16px 0;color:#555;}
+@media(max-width:768px){.ortu-page .parent-grid{grid-template-columns:1fr;gap:12px}.ortu-page .parent-table-wrap{border:0;overflow:visible}.ortu-page .parent-table{display:block;min-width:0}.ortu-page .parent-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ortu-page .parent-table tbody,.ortu-page .parent-table tr{display:block}.ortu-page .parent-table tr{border:1px solid #DDE3DA;border-radius:4px;margin-bottom:12px;padding:8px}.ortu-page .parent-table td{display:grid;grid-template-columns:minmax(85px,38%) minmax(0,1fr);gap:10px;padding:9px 6px;white-space:normal!important;overflow-wrap:anywhere}.ortu-page .parent-table td::before{content:attr(data-label);font-weight:600;color:#194B23}.ortu-page .parent-table td:last-child{border:0}.ortu-page .parent-status{white-space:normal;justify-self:start}.ortu-page .ortu-content-panel{padding:16px}}
